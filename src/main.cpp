@@ -1,7 +1,13 @@
+#include "config/basic.hpp"
+
 #include <SFML/Graphics/RenderWindow.hpp>
 
 int main() {
-    sf::RenderWindow window(sf::VideoMode({800, 00}), "SFML works!");
+    sf::RenderWindow window(
+        sf::VideoMode({Config::Basic::WindowWidth, Config::Basic::WindowHeight}),
+        Config::Basic::WindowTitle);
+
+    window.setFramerateLimit(Config::Basic::FPS);
 
     while (window.isOpen()) {
         while (const std::optional event = window.pollEvent()) {

@@ -16,6 +16,7 @@ CheckOptions:
   readability-identifier-naming.TypedefCase: CamelCase
   readability-identifier-naming.TemplateParameterCase: CamelCase
 
+  readability-identifier-naming.ConstexprVariableCase: CamelCase
   readability-identifier-naming.NamespaceCase: CamelCase
   readability-identifier-naming.FunctionCase: camelBack
   readability-identifier-naming.GlobalFunctionCase: camelBack
