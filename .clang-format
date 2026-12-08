@@ -1,19 +1,76 @@
-BasedOnStyle: LLVM
-
 Language: Cpp
+BasedOnStyle: LLVM
 Standard: c++17
 
 IndentWidth: 4
 TabWidth: 4
 UseTab: Never
-
 ColumnLimit: 100
+ContinuationIndentWidth: 4
+
+AlignAfterOpenBracket: true
+AlignOperands: Align
+AlignTrailingComments:
+  Kind: Never
+AlignConsecutiveAssignments: false
+AlignConsecutiveDeclarations: false
+AlignEscapedNewlines: Right
 
 BreakBeforeBraces: Attach
+AllowShortBlocksOnASingleLine: Never
+AllowShortCaseLabelsOnASingleLine: false
+AllowShortEnumsOnASingleLine: false
 AllowShortFunctionsOnASingleLine: Empty
 AllowShortIfStatementsOnASingleLine: Never
+AllowShortLambdasOnASingleLine: Inline
+AllowShortLoopsOnASingleLine: false
 
+BreakBeforeBinaryOperators: None
+BreakBeforeTernaryOperators: true
+BreakConstructorInitializers: BeforeComma
+BinPackArguments: false
+BinPackParameters: false
+AllowAllArgumentsOnNextLine: false
+AllowAllParametersOfDeclarationOnNextLine: false
+BreakStringLiterals: true
+
+DerivePointerAlignment: false
 PointerAlignment: Left
-ReferenceAlignment: Left
+ReferenceAlignment: Pointer
+SpaceAfterCStyleCast: false
+SpaceAfterLogicalNot: false
+SpaceBeforeAssignmentOperators: true
+SpaceBeforeCtorInitializerColon: true
+SpaceBeforeInheritanceColon: true
+SpaceBeforeParens: ControlStatements
+SpaceInEmptyParentheses: false
+SpacesInAngles: false
+SpacesInCStyleCastParentheses: false
+SpacesInParentheses: false
+SpacesInSquareBrackets: false
+Cpp11BracedListStyle: true
+
+AccessModifierOffset: -4
+IndentAccessModifiers: false
+IndentCaseLabels: true
+NamespaceIndentation: None
+FixNamespaceComments: true
+ShortNamespaceLines: 1
 
 SortIncludes: true
+IncludeBlocks: Regroup
+IncludeCategories:
+  - Regex: '^".*"$'
+    Priority: 1
+  - Regex: '^<SFML/'
+    Priority: 2
+  - Regex: '^<.*>$'
+    Priority: 3
+  - Regex: '.*'
+    Priority: 4
+
+ReflowComments: IndentOnly
+KeepEmptyLinesAtTheStartOfBlocks: false
+MaxEmptyLinesToKeep: 1
+
+SortUsingDeclarations: true

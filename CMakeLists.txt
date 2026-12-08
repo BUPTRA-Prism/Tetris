@@ -1,7 +1,6 @@
 cmake_minimum_required(VERSION 3.28)
 project(Tetris LANGUAGES CXX)
 
-set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY
     ${CMAKE_BINARY_DIR}/bin
 )
@@ -12,8 +11,11 @@ FetchContent_Declare(SFML
     GIT_TAG 3.1.0
     GIT_SHALLOW ON
     EXCLUDE_FROM_ALL
-    SYSTEM)
+    SYSTEM
+)
 FetchContent_MakeAvailable(SFML)
+
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 add_executable(Tetris
     src/main.cpp
@@ -21,3 +23,13 @@ add_executable(Tetris
 target_compile_features(Tetris PRIVATE cxx_std_17)
 set_target_properties(Tetris PROPERTIES CXX_EXTENSIONS OFF)
 target_link_libraries(Tetris PRIVATE SFML::Graphics)
+
+if(CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
+    target_compile_options(Tetris PRIVATE
+        -Wall
+        -Wextra
+        -Wpedantic
+        -Wshadow
+        -Wold-style-cast
+    )
+endif()
