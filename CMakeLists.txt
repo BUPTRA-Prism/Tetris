@@ -17,9 +17,18 @@ FetchContent_MakeAvailable(SFML)
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-add_executable(Tetris
-    src/main.cpp
+file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp"
 )
+file(GLOB_RECURSE HEADERS CONFIGURE_DEPENDS
+    "${CMAKE_CURRENT_SOURCE_DIR}/include/*.hpp"
+)
+add_executable(Tetris ${SOURCES} ${HEADERS})
+
+target_include_directories(Tetris PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/include"
+)
+
 target_compile_features(Tetris PRIVATE cxx_std_17)
 set_target_properties(Tetris PROPERTIES CXX_EXTENSIONS OFF)
 target_link_libraries(Tetris PRIVATE SFML::Graphics)
