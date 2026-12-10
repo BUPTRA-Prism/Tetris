@@ -1,22 +1,34 @@
 #include "config/basic.hpp"
+#include "manager/assetmanager.hpp"
 
 #include <SFML/Graphics/RenderWindow.hpp>
 
+#include <exception>
+#include <iostream>
+#include <optional>
+
 int main() {
-    sf::RenderWindow window(
-        sf::VideoMode({Config::Basic::WindowWidth, Config::Basic::WindowHeight}),
-        Config::Basic::WindowTitle);
+    try {
+        AssetManager assetMgr;
 
-    window.setFramerateLimit(Config::Basic::FPS);
+        sf::RenderWindow window(
+            sf::VideoMode({Config::Basic::WindowWidth, Config::Basic::WindowHeight}),
+            Config::Basic::WindowTitle);
 
-    while (window.isOpen()) {
-        while (const std::optional event = window.pollEvent()) {
-            if (event->is<sf::Event::Closed>()) {
-                window.close();
+        window.setFramerateLimit(Config::Basic::FPS);
+
+        while (window.isOpen()) {
+            while (const std::optional event = window.pollEvent()) {
+                if (event->is<sf::Event::Closed>()) {
+                    window.close();
+                }
             }
-        }
 
-        window.clear();
-        window.display();
+            window.clear();
+            window.display();
+        }
+    } catch (const std::exception& e) {
+        std::cerr << "Fatal error: " << e.what() << '\n';
+        return 1;
     }
 }

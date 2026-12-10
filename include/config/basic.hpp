@@ -2,9 +2,9 @@
 
 namespace Config {
 namespace Basic {
-constexpr unsigned WindowWidth = 1024;
-constexpr unsigned WindowHeight = 896;
-constexpr const char* WindowTitle = "Tetris";
-constexpr unsigned FPS = 60;
+inline constexpr unsigned WindowWidth = 1024;
+inline constexpr unsigned WindowHeight = 896;
+inline constexpr const char* WindowTitle = "Tetris";
+inline constexpr unsigned FPS = 60;
 } // namespace Basic
 } // namespace Config

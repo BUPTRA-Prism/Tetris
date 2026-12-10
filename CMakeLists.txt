@@ -31,7 +31,7 @@ target_include_directories(Tetris PRIVATE
 
 target_compile_features(Tetris PRIVATE cxx_std_17)
 set_target_properties(Tetris PROPERTIES CXX_EXTENSIONS OFF)
-target_link_libraries(Tetris PRIVATE SFML::Graphics)
+target_link_libraries(Tetris PRIVATE SFML::Graphics SFML::Audio)
 
 if(CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
     target_compile_options(Tetris PRIVATE
