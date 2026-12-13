@@ -5,9 +5,14 @@
 namespace Assets {
 namespace Image {
 inline constexpr std::string_view Folder = "assets/image";
+
+inline constexpr std::string_view TitleImg = "title.png";
+inline constexpr std::string_view CopyrightImg = "copyright.png";
 } // namespace Image
 namespace Font {
 inline constexpr std::string_view Folder = "assets/font";
+
+inline constexpr std::string_view DefaultFont = "PressStart2P-Regular.ttf";
 } // namespace Font
 namespace Audio {
 inline constexpr std::string_view Folder = "assets/audio";

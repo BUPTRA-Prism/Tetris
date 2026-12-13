@@ -7,8 +7,9 @@
 #include <vector>
 
 AssetManager::AssetManager() {
-    std::vector<std::string_view> texturePath = {};
-    std::vector<std::string_view> fontPath = {};
+    std::vector<std::string_view> texturePath = {Assets::Image::TitleImg,
+                                                 Assets::Image::CopyrightImg};
+    std::vector<std::string_view> fontPath = {Assets::Font::DefaultFont};
     std::vector<std::string_view> soundBufferPath = {};
 
     for (auto path : texturePath) {
