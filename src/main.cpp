@@ -1,6 +1,10 @@
 #include "config/basic.hpp"
+#include "framework/context.hpp"
+#include "framework/game.hpp"
+#include "framework/manager.hpp"
 #include "manager/assetmanager.hpp"
 #include "manager/inputmanager.hpp"
+#include "scene/scenemanager.hpp"
 
 #include <SFML/Graphics/RenderWindow.hpp>
 
@@ -19,6 +23,12 @@ int main() {
 
         AssetManager assetMgr;
         InputManager inputMgr;
+        Manager mgr(assetMgr, inputMgr);
+
+        Game game;
+        Context ctx(mgr, game, window);
+
+        SceneManager sceneMgr(ctx);
 
         while (window.isOpen()) {
             inputMgr.beginFrame();
@@ -35,8 +45,8 @@ int main() {
                 }
             }
 
-            window.clear();
-            window.display();
+            sceneMgr.onUpdate();
+            sceneMgr.onDraw();
         }
     } catch (const std::exception& e) {
         std::cerr << "Fatal error: " << e.what() << '\n';

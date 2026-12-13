@@ -13,10 +13,10 @@ public:
     InputManager() = default;
     ~InputManager() = default;
 
-    InputManager(const InputManager& manager) = delete;
-    InputManager& operator=(const InputManager& manager) = delete;
-    InputManager(InputManager&& manager) = delete;
-    InputManager& operator=(InputManager&& manager) = delete;
+    InputManager(const InputManager& mgr) = delete;
+    InputManager& operator=(const InputManager& mgr) = delete;
+    InputManager(InputManager&& mgr) = delete;
+    InputManager& operator=(InputManager&& mgr) = delete;
 
     void beginFrame();
     void pressKey(sf::Keyboard::Key key);

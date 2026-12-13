@@ -17,10 +17,10 @@ public:
     AssetManager();
     ~AssetManager() = default;
 
-    AssetManager(const AssetManager& manager) = delete;
-    AssetManager& operator=(const AssetManager& manager) = delete;
-    AssetManager(AssetManager&& manager) = delete;
-    AssetManager& operator=(AssetManager&& manager) = delete;
+    AssetManager(const AssetManager& mgr) = delete;
+    AssetManager& operator=(const AssetManager& mgr) = delete;
+    AssetManager(AssetManager&& mgr) = delete;
+    AssetManager& operator=(AssetManager&& mgr) = delete;
 
     const sf::Texture& getTexture(std::string_view path) const;
     const sf::Font& getFont(std::string_view path) const;
