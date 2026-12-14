@@ -2,6 +2,11 @@
 
 #include "config/ui.hpp"
 #include "framework/context.hpp"
+#include "scene/countscene.hpp"
+#include "scene/gamescene.hpp"
+#include "scene/menuscene.hpp"
+#include "scene/rankscene.hpp"
+#include "scene/settingscene.hpp"
 #include "scene/titlescene.hpp"
 
 #include <SFML/Graphics/RenderWindow.hpp>
@@ -16,11 +21,11 @@ SceneManager::SceneManager(Context& ctx)
     };
 
     registerScene(UI::TitleScene::Name, std::make_unique<TitleScene>(ctx, loadSceneCallback));
-    registerScene(UI::MenuScene::Name, std::make_unique<TitleScene>(ctx, loadSceneCallback));
-    registerScene(UI::SettingScene::Name, std::make_unique<TitleScene>(ctx, loadSceneCallback));
-    registerScene(UI::GameScene::Name, std::make_unique<TitleScene>(ctx, loadSceneCallback));
-    registerScene(UI::CountScene::Name, std::make_unique<TitleScene>(ctx, loadSceneCallback));
-    registerScene(UI::RankScene::Name, std::make_unique<TitleScene>(ctx, loadSceneCallback));
+    registerScene(UI::MenuScene::Name, std::make_unique<MenuScene>(ctx, loadSceneCallback));
+    registerScene(UI::SettingScene::Name, std::make_unique<SettingScene>(ctx, loadSceneCallback));
+    registerScene(UI::GameScene::Name, std::make_unique<GameScene>(ctx, loadSceneCallback));
+    registerScene(UI::CountScene::Name, std::make_unique<CountScene>(ctx, loadSceneCallback));
+    registerScene(UI::RankScene::Name, std::make_unique<RankScene>(ctx, loadSceneCallback));
 
     loadScene(UI::TitleScene::Name);
 }
