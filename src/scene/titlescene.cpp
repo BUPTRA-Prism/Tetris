@@ -1,10 +1,12 @@
 #include "scene/titlescene.hpp"
 
 #include "config/assets.hpp"
+#include "config/key.hpp"
 #include "config/ui.hpp"
 #include "framework/context.hpp"
 #include "framework/manager.hpp"
 #include "manager/assetmanager.hpp"
+#include "manager/inputmanager.hpp"
 
 #include <SFML/Graphics/RenderWindow.hpp>
 
@@ -19,7 +21,8 @@ TitleScene::TitleScene(Context& ctx, std::function<void(std::string_view)> loadS
                   UI::Common::FontSize)
     , m_yearText(ctx.mgr.assetMgr.getFont(Assets::Font::DefaultFont),
                  UI::TitleScene::YearTextStr,
-                 UI::Common::FontSize) {
+                 UI::Common::FontSize)
+    , m_loadSceneChunk(ctx.mgr.assetMgr.getSoundBuffer(Assets::Audio::LoadSceneChunk)) {
     m_copyrightImg.setColor(UI::TitleScene::CopyrightColor);
     m_copyrightImg.setPosition(UI::TitleScene::CopyrightPos);
     m_startText.setPosition(UI::TitleScene::StartTextPos);
@@ -27,8 +30,17 @@ TitleScene::TitleScene(Context& ctx, std::function<void(std::string_view)> loadS
 }
 
 void TitleScene::onEnter() {}
-void TitleScene::onExit() {}
-void TitleScene::onUpdate() {}
+
+void TitleScene::onExit() {
+    m_loadSceneChunk.play();
+}
+
+void TitleScene::onUpdate() {
+    if (m_ctx.mgr.inputMgr.isKeyJustPressed(Key::NextSceneKey)) {
+        m_loadSceneCallback(UI::MenuScene::Name);
+    }
+}
+
 void TitleScene::onDraw() {
     m_ctx.window.draw(m_titleImg);
     m_ctx.window.draw(m_copyrightImg);

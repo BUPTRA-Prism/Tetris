@@ -16,5 +16,7 @@ inline constexpr std::string_view DefaultFont = "PressStart2P-Regular.ttf";
 } // namespace Font
 namespace Audio {
 inline constexpr std::string_view Folder = "assets/audio";
+
+inline constexpr std::string_view LoadSceneChunk = "load_scene.ogg";
 } // namespace Audio
 } // namespace Assets

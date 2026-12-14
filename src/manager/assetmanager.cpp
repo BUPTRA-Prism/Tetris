@@ -10,7 +10,7 @@ AssetManager::AssetManager() {
     std::vector<std::string_view> texturePath = {Assets::Image::TitleImg,
                                                  Assets::Image::CopyrightImg};
     std::vector<std::string_view> fontPath = {Assets::Font::DefaultFont};
-    std::vector<std::string_view> soundBufferPath = {};
+    std::vector<std::string_view> soundBufferPath = {Assets::Audio::LoadSceneChunk};
 
     for (auto path : texturePath) {
         loadTexture(path);

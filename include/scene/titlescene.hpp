@@ -2,6 +2,7 @@
 
 #include "scene/scene.hpp"
 
+#include <SFML/Audio/Sound.hpp>
 #include <SFML/Graphics/Sprite.hpp>
 #include <SFML/Graphics/Text.hpp>
 
@@ -11,6 +12,7 @@ private:
     sf::Sprite m_copyrightImg;
     sf::Text m_startText;
     sf::Text m_yearText;
+    sf::Sound m_loadSceneChunk;
 
 public:
     TitleScene(Context& ctx, std::function<void(std::string_view)> loadSceneCallback);
