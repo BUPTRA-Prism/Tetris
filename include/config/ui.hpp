@@ -8,6 +8,9 @@
 namespace UI {
 namespace Common {
 inline constexpr unsigned FontSize = 32;
+
+inline constexpr std::string_view GameTypeATextStr = "A-TYPE";
+inline constexpr std::string_view GameTypeBTextStr = "B-TYPE";
 } // namespace Common
 
 namespace TitleScene {
@@ -25,6 +28,21 @@ inline constexpr sf::Vector2f YearTextPos(352, 768);
 
 namespace MenuScene {
 inline constexpr std::string_view Name = "menu";
+
+inline constexpr std::string_view GameTypeTitleStr = "GAME  TYPE";
+inline constexpr sf::Vector2f GameTypeTitlePos(160, 96);
+inline constexpr sf::Vector2f GameTypeOptionAnchorPos(288, 224);
+inline constexpr float GameTypeOptionOffsetX = 384;
+
+inline constexpr std::string_view MusicTypeTitleStr = "MUSIC TYPE";
+inline constexpr sf::Vector2f MusicTypeTitlePos(160, 384);
+
+inline constexpr std::string_view Music1TextStr = "MUSIC  1";
+inline constexpr std::string_view Music2TextStr = "MUSIC  2";
+inline constexpr std::string_view Music3TextStr = "MUSIC  3";
+inline constexpr std::string_view MusicOffTextStr = "  OFF";
+inline constexpr sf::Vector2f MusicTypeOptionAnchorPos(448, 544);
+inline constexpr float MusicTypeOptionOffsetY = 64;
 } // namespace MenuScene
 
 namespace SettingScene {

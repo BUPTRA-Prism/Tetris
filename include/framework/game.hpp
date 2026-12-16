@@ -1,3 +1,10 @@
 #pragma once
 
-struct Game {};
+class Setting;
+
+struct Game {
+    Setting& setting;
+
+    Game(Setting& setting)
+        : setting(setting) {}
+};

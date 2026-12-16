@@ -8,6 +8,9 @@ inline constexpr std::string_view Folder = "assets/image";
 
 inline constexpr std::string_view TitleImg = "title.png";
 inline constexpr std::string_view CopyrightImg = "copyright.png";
+
+inline constexpr std::string_view MenuImg = "menu.png";
+inline constexpr std::string_view MenuOptionIconImg = "menu_option_icon.png";
 } // namespace Image
 namespace Font {
 inline constexpr std::string_view Folder = "assets/font";

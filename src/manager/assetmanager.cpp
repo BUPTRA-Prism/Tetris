@@ -8,7 +8,9 @@
 
 AssetManager::AssetManager() {
     std::vector<std::string_view> texturePath = {Assets::Image::TitleImg,
-                                                 Assets::Image::CopyrightImg};
+                                                 Assets::Image::CopyrightImg,
+                                                 Assets::Image::MenuImg,
+                                                 Assets::Image::MenuOptionIconImg};
     std::vector<std::string_view> fontPath = {Assets::Font::DefaultFont};
     std::vector<std::string_view> soundBufferPath = {Assets::Audio::LoadSceneChunk};
 

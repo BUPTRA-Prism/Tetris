@@ -2,6 +2,7 @@
 #include "framework/context.hpp"
 #include "framework/game.hpp"
 #include "framework/manager.hpp"
+#include "game/setting.hpp"
 #include "manager/assetmanager.hpp"
 #include "manager/inputmanager.hpp"
 #include "scene/scenemanager.hpp"
@@ -11,6 +12,7 @@
 #include <exception>
 #include <iostream>
 #include <optional>
+
 
 int main() {
     try {
@@ -25,7 +27,8 @@ int main() {
         InputManager inputMgr;
         Manager mgr(assetMgr, inputMgr);
 
-        Game game;
+        Setting setting;
+        Game game(setting);
         Context ctx(mgr, game, window);
 
         SceneManager sceneMgr(ctx);
