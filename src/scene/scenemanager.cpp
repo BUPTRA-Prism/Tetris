@@ -30,13 +30,13 @@ SceneManager::SceneManager(Context& ctx)
     loadScene(UI::TitleScene::Name);
 }
 
-void SceneManager::onUpdate() {
+void SceneManager::update() {
     if (m_curScene) {
         m_curScene->onUpdate();
     }
 }
 
-void SceneManager::onDraw() {
+void SceneManager::draw() {
     m_ctx.window.clear(m_curScene ? m_curScene->getBGColor() : sf::Color::Black);
 
     if (m_curScene) {

@@ -13,7 +13,6 @@
 #include <iostream>
 #include <optional>
 
-
 int main() {
     try {
         sf::RenderWindow window(
@@ -48,8 +47,8 @@ int main() {
                 }
             }
 
-            sceneMgr.onUpdate();
-            sceneMgr.onDraw();
+            sceneMgr.update();
+            sceneMgr.draw();
         }
     } catch (const std::exception& e) {
         std::cerr << "Fatal error: " << e.what() << '\n';

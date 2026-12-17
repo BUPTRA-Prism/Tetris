@@ -19,6 +19,11 @@ public:
           sf::Color bgColor = sf::Color::Black);
     virtual ~Scene() = default;
 
+    Scene(const Scene& scene) = delete;
+    Scene& operator=(const Scene& scene) = delete;
+    Scene(Scene&& scene) = delete;
+    Scene& operator=(Scene&& scene) = delete;
+
     sf::Color getBGColor() const;
 
     virtual void onEnter() = 0;

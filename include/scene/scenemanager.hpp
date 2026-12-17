@@ -23,8 +23,8 @@ public:
     SceneManager(SceneManager&& mgr) = delete;
     SceneManager& operator=(SceneManager&& mgr) = delete;
 
-    void onUpdate();
-    void onDraw();
+    void update();
+    void draw();
 
 private:
     void registerScene(std::string_view sceneName, std::unique_ptr<Scene> scene);

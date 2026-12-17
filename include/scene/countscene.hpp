@@ -5,7 +5,6 @@
 class CountScene : public Scene {
 public:
     CountScene(Context& ctx, std::function<void(std::string_view)> loadSceneCallback);
-    ~CountScene() = default;
 
     void onEnter() override;
     void onExit() override;
