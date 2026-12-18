@@ -5,6 +5,7 @@
 #include "config/ui.hpp"
 #include "entity/optionicon.hpp"
 #include "framework/context.hpp"
+#include "framework/game.hpp"
 #include "framework/manager.hpp"
 #include "manager/assetmanager.hpp"
 #include "manager/inputmanager.hpp"
@@ -12,7 +13,31 @@
 #include <SFML/Graphics/RenderWindow.hpp>
 
 #include <cassert>
+#include <cstddef>
 #include <utility>
+
+namespace {
+struct IconOffsetX {
+    float normal;
+    float flip;
+};
+
+void setOptionIconPosition(std::pair<OptionIcon, OptionIcon>& icons,
+                           sf::Vector2f optionPos,
+                           IconOffsetX offsetX) {
+    icons.first.setPosition(optionPos + sf::Vector2f(offsetX.normal, 0));
+    icons.second.setPosition(optionPos + sf::Vector2f(offsetX.flip, 0));
+}
+
+template <typename T> [[nodiscard]] int clampIndex(int idx, const std::vector<T>& items) {
+    assert(!items.empty());
+    if (idx < 0) {
+        return 0;
+    }
+    const int maxIdx = static_cast<int>(items.size()) - 1;
+    return idx > maxIdx ? maxIdx : idx;
+}
+} // namespace
 
 MenuScene::MenuScene(Context& ctx, std::function<void(std::string_view)> loadSceneCallback)
     : Scene(ctx, std::move(loadSceneCallback))
@@ -34,40 +59,43 @@ MenuScene::MenuScene(Context& ctx, std::function<void(std::string_view)> loadSce
     , m_musicTypeTitleText(ctx.mgr.assetMgr.getFont(Assets::Font::DefaultFont),
                            UI::MenuScene::MusicTypeTitleStr,
                            UI::Common::FontSize)
-    , m_musicTypeOption(
-          {std::make_pair(
-               Setting::MusicType::Music1,
-               MusicTypeContent{sf::Text(ctx.mgr.assetMgr.getFont(Assets::Font::DefaultFont),
-                                         UI::MenuScene::Music1TextStr,
-                                         UI::Common::FontSize),
-                                sf::Sound(ctx.mgr.assetMgr.getSoundBuffer(Assets::Audio::BGM1))}),
-           std::make_pair(
-               Setting::MusicType::Music2,
-               MusicTypeContent{sf::Text(ctx.mgr.assetMgr.getFont(Assets::Font::DefaultFont),
-                                         UI::MenuScene::Music2TextStr,
-                                         UI::Common::FontSize),
-                                sf::Sound(ctx.mgr.assetMgr.getSoundBuffer(Assets::Audio::BGM2))}),
-           std::make_pair(
-               Setting::MusicType::Music3,
-               MusicTypeContent{sf::Text(ctx.mgr.assetMgr.getFont(Assets::Font::DefaultFont),
-                                         UI::MenuScene::Music3TextStr,
-                                         UI::Common::FontSize),
-                                sf::Sound(ctx.mgr.assetMgr.getSoundBuffer(Assets::Audio::BGM3))}),
-           std::make_pair(
-               Setting::MusicType::Off,
-               MusicTypeContent{sf::Text(ctx.mgr.assetMgr.getFont(Assets::Font::DefaultFont),
-                                         UI::MenuScene::MusicOffTextStr,
-                                         UI::Common::FontSize),
-                                std::nullopt})})
     , m_musicTypeOptionIcon(OptionIcon(m_optionIconImg), OptionIcon(m_optionIconImg))
     , m_musicTypeOptionIdx(0)
     , m_loadSceneChunk(ctx.mgr.assetMgr.getSoundBuffer(Assets::Audio::LoadSceneChunk))
     , m_optionChunk(ctx.mgr.assetMgr.getSoundBuffer(Assets::Audio::OptionChunk)) {
+    m_musicTypeOption.emplace_back(
+        Setting::MusicType::Music1,
+        MusicTypeOptionContent{
+            sf::Text(ctx.mgr.assetMgr.getFont(Assets::Font::DefaultFont),
+                     UI::MenuScene::Music1TextStr,
+                     UI::Common::FontSize),
+            sf::Music(std::filesystem::path(Assets::Audio::Folder) / Assets::Audio::BGM1)});
+    m_musicTypeOption.emplace_back(
+        Setting::MusicType::Music2,
+        MusicTypeOptionContent{
+            sf::Text(ctx.mgr.assetMgr.getFont(Assets::Font::DefaultFont),
+                     UI::MenuScene::Music2TextStr,
+                     UI::Common::FontSize),
+            sf::Music(std::filesystem::path(Assets::Audio::Folder) / Assets::Audio::BGM2)});
+    m_musicTypeOption.emplace_back(
+        Setting::MusicType::Music3,
+        MusicTypeOptionContent{
+            sf::Text(ctx.mgr.assetMgr.getFont(Assets::Font::DefaultFont),
+                     UI::MenuScene::Music3TextStr,
+                     UI::Common::FontSize),
+            sf::Music(std::filesystem::path(Assets::Audio::Folder) / Assets::Audio::BGM3)});
+    m_musicTypeOption.emplace_back(
+        Setting::MusicType::Off,
+        MusicTypeOptionContent{sf::Text(ctx.mgr.assetMgr.getFont(Assets::Font::DefaultFont),
+                                        UI::MenuScene::MusicOffTextStr,
+                                        UI::Common::FontSize),
+                               std::nullopt});
+
     assert(!m_gameTypeOption.empty());
     assert(!m_musicTypeOption.empty());
 
     m_gameTypeTitleText.setPosition(UI::MenuScene::GameTypeTitlePos);
-    for (size_t idx = 0; idx < m_gameTypeOption.size(); ++idx) {
+    for (std::size_t idx = 0; idx < m_gameTypeOption.size(); ++idx) {
         m_gameTypeOption[idx].second.setPosition(
             UI::MenuScene::GameTypeOptionAnchorPos +
             sf::Vector2f(UI::MenuScene::GameTypeOptionOffsetX, 0) * static_cast<float>(idx));
@@ -75,58 +103,62 @@ MenuScene::MenuScene(Context& ctx, std::function<void(std::string_view)> loadSce
     m_gameTypeOptionIcon.second.setScale({-1, 1});
 
     m_musicTypeTitleText.setPosition(UI::MenuScene::MusicTypeTitlePos);
-    for (size_t idx = 0; idx < m_musicTypeOption.size(); ++idx) {
+    for (std::size_t idx = 0; idx < m_musicTypeOption.size(); ++idx) {
         m_musicTypeOption[idx].second.text.setPosition(
             UI::MenuScene::MusicTypeOptionAnchorPos +
             sf::Vector2f(0, UI::MenuScene::MusicTypeOptionOffsetY) * static_cast<float>(idx));
     }
     m_musicTypeOptionIcon.second.setScale({-1, 1});
 
-    for (size_t idx = 0; idx < m_musicTypeOption.size(); ++idx) {
-        if (m_musicTypeOption[idx].second.bgm.has_value()) {
-            m_musicTypeOption[idx].second.bgm.value().setLooping(true);
+    for (auto& option : m_musicTypeOption) {
+        if (option.second.bgm) {
+            option.second.bgm->setLooping(true);
         }
     }
 }
 
 void MenuScene::onEnter() {
-    auto gameOptionPos = UI::MenuScene::GameTypeOptionAnchorPos +
-                         sf::Vector2f(UI::MenuScene::GameTypeOptionOffsetX, 0) *
-                             static_cast<float>(m_gameTypeOptionIdx);
-    auto musicOptionPos = UI::MenuScene::MusicTypeOptionAnchorPos +
-                          sf::Vector2f(0, UI::MenuScene::MusicTypeOptionOffsetY) *
-                              static_cast<float>(m_musicTypeOptionIdx);
-
-    m_gameTypeOptionIcon.first.setPosition(
-        gameOptionPos + sf::Vector2f(UI::MenuScene::GameTypeOptionIconOffsetX, 0));
-    m_gameTypeOptionIcon.second.setPosition(
-        gameOptionPos + sf::Vector2f(UI::MenuScene::GameTypeOptionIconFlipOffsetX, 0));
+    setOptionIconPosition(
+        m_gameTypeOptionIcon,
+        m_gameTypeOption.at(static_cast<std::size_t>(m_gameTypeOptionIdx)).second.getPosition(),
+        {UI::MenuScene::GameTypeOptionIconOffsetX, UI::MenuScene::GameTypeOptionIconFlipOffsetX});
     m_gameTypeOptionIcon.first.playAnim();
     m_gameTypeOptionIcon.second.playAnim();
 
-    m_musicTypeOptionIcon.first.setPosition(
-        musicOptionPos + sf::Vector2f(UI::MenuScene::MusicTypeOptionIconOffsetX, 0));
-    m_musicTypeOptionIcon.second.setPosition(
-        musicOptionPos + sf::Vector2f(UI::MenuScene::MusicTypeOptionIconFlipOffsetX, 0));
+    auto& musicTypeOptionContent =
+        m_musicTypeOption.at(static_cast<std::size_t>(m_musicTypeOptionIdx)).second;
+
+    setOptionIconPosition(
+        m_musicTypeOptionIcon,
+        musicTypeOptionContent.text.getPosition(),
+        {UI::MenuScene::MusicTypeOptionIconOffsetX, UI::MenuScene::MusicTypeOptionIconFlipOffsetX});
+
     m_musicTypeOptionIcon.first.playAnim();
     m_musicTypeOptionIcon.second.playAnim();
 
-    if (m_musicTypeOption[m_musicTypeOptionIdx].second.bgm.has_value()) {
-        m_musicTypeOption[m_musicTypeOptionIdx].second.bgm.value().play();
+    if (musicTypeOptionContent.bgm) {
+        musicTypeOptionContent.bgm->play();
     }
 }
 
 void MenuScene::onExit() {
-    m_loadSceneChunk.play();
+    m_ctx.game.setting.setGameType(
+        m_gameTypeOption.at(static_cast<std::size_t>(m_gameTypeOptionIdx)).first);
 
     m_gameTypeOptionIcon.first.stopAnim();
     m_gameTypeOptionIcon.second.stopAnim();
+
+    auto& musicTypeOption = m_musicTypeOption.at(static_cast<std::size_t>(m_musicTypeOptionIdx));
+    m_ctx.game.setting.setMusicType(musicTypeOption.first);
+
     m_musicTypeOptionIcon.first.stopAnim();
     m_musicTypeOptionIcon.second.stopAnim();
 
-    if (m_musicTypeOption[m_musicTypeOptionIdx].second.bgm.has_value()) {
-        m_musicTypeOption[m_musicTypeOptionIdx].second.bgm.value().stop();
+    if (musicTypeOption.second.bgm) {
+        musicTypeOption.second.bgm->stop();
     }
+
+    m_loadSceneChunk.play();
 }
 
 void MenuScene::onUpdate() {
@@ -163,44 +195,34 @@ void MenuScene::onUpdate() {
         m_optionChunk.play();
     }
 
-    m_gameTypeOptionIdx += gameTypeOptionDelta;
-    if (m_gameTypeOptionIdx < 0) {
-        m_gameTypeOptionIdx = 0;
-    } else if (m_gameTypeOptionIdx >= static_cast<int>(m_gameTypeOption.size())) {
-        m_gameTypeOptionIdx = static_cast<int>(m_gameTypeOption.size()) - 1;
-    }
+    m_gameTypeOptionIdx = clampIndex(m_gameTypeOptionIdx + gameTypeOptionDelta, m_gameTypeOption);
 
-    auto gameOptionPos = UI::MenuScene::GameTypeOptionAnchorPos +
-                         sf::Vector2f(UI::MenuScene::GameTypeOptionOffsetX, 0) *
-                             static_cast<float>(m_gameTypeOptionIdx);
-    m_gameTypeOptionIcon.first.setPosition(
-        gameOptionPos + sf::Vector2f(UI::MenuScene::GameTypeOptionIconOffsetX, 0));
-    m_gameTypeOptionIcon.second.setPosition(
-        gameOptionPos + sf::Vector2f(UI::MenuScene::GameTypeOptionIconFlipOffsetX, 0));
+    setOptionIconPosition(
+        m_gameTypeOptionIcon,
+        m_gameTypeOption.at(static_cast<std::size_t>(m_gameTypeOptionIdx)).second.getPosition(),
+        {UI::MenuScene::GameTypeOptionIconOffsetX, UI::MenuScene::GameTypeOptionIconFlipOffsetX});
 
     int preMusicTypeOptionIdx = m_musicTypeOptionIdx;
-    m_musicTypeOptionIdx += musicTypeOptionDelta;
-    if (m_musicTypeOptionIdx < 0) {
-        m_musicTypeOptionIdx = 0;
-    } else if (m_musicTypeOptionIdx >= static_cast<int>(m_musicTypeOption.size())) {
-        m_musicTypeOptionIdx = static_cast<int>(m_musicTypeOption.size()) - 1;
-    }
+    m_musicTypeOptionIdx =
+        clampIndex(m_musicTypeOptionIdx + musicTypeOptionDelta, m_musicTypeOption);
     int curMusicTypeOptionIdx = m_musicTypeOptionIdx;
 
-    auto musicOptionPos = UI::MenuScene::MusicTypeOptionAnchorPos +
-                          sf::Vector2f(0, UI::MenuScene::MusicTypeOptionOffsetY) *
-                              static_cast<float>(m_musicTypeOptionIdx);
-    m_musicTypeOptionIcon.first.setPosition(
-        musicOptionPos + sf::Vector2f(UI::MenuScene::MusicTypeOptionIconOffsetX, 0));
-    m_musicTypeOptionIcon.second.setPosition(
-        musicOptionPos + sf::Vector2f(UI::MenuScene::MusicTypeOptionIconFlipOffsetX, 0));
+    auto& preBGM = m_musicTypeOption.at(static_cast<std::size_t>(preMusicTypeOptionIdx)).second.bgm;
+    auto& curMusicTypeOptionContent =
+        m_musicTypeOption.at(static_cast<std::size_t>(curMusicTypeOptionIdx)).second;
+    auto& curBGM = curMusicTypeOptionContent.bgm;
+
+    setOptionIconPosition(
+        m_musicTypeOptionIcon,
+        curMusicTypeOptionContent.text.getPosition(),
+        {UI::MenuScene::MusicTypeOptionIconOffsetX, UI::MenuScene::MusicTypeOptionIconFlipOffsetX});
 
     if (preMusicTypeOptionIdx != curMusicTypeOptionIdx) {
-        if (m_musicTypeOption[preMusicTypeOptionIdx].second.bgm.has_value()) {
-            m_musicTypeOption[preMusicTypeOptionIdx].second.bgm.value().stop();
+        if (preBGM) {
+            preBGM->stop();
         }
-        if (m_musicTypeOption[curMusicTypeOptionIdx].second.bgm.has_value()) {
-            m_musicTypeOption[curMusicTypeOptionIdx].second.bgm.value().play();
+        if (curBGM) {
+            curBGM->play();
         }
     }
 }
@@ -209,15 +231,15 @@ void MenuScene::onDraw() {
     m_ctx.window.draw(m_menuImg);
 
     m_ctx.window.draw(m_gameTypeTitleText);
-    for (size_t idx = 0; idx < m_gameTypeOption.size(); ++idx) {
-        m_ctx.window.draw(m_gameTypeOption[idx].second);
+    for (auto& option : m_gameTypeOption) {
+        m_ctx.window.draw(option.second);
     }
     m_ctx.window.draw(m_gameTypeOptionIcon.first);
     m_ctx.window.draw(m_gameTypeOptionIcon.second);
 
     m_ctx.window.draw(m_musicTypeTitleText);
-    for (size_t idx = 0; idx < m_musicTypeOption.size(); ++idx) {
-        m_ctx.window.draw(m_musicTypeOption[idx].second.text);
+    for (auto& option : m_musicTypeOption) {
+        m_ctx.window.draw(option.second.text);
     }
     m_ctx.window.draw(m_musicTypeOptionIcon.first);
     m_ctx.window.draw(m_musicTypeOptionIcon.second);

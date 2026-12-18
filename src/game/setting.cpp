@@ -11,3 +11,11 @@ Setting::GameType Setting::getGameType() const {
 Setting::MusicType Setting::getMusicType() const {
     return m_musicType;
 }
+
+void Setting::setGameType(GameType gameType) {
+    m_gameType = gameType;
+}
+
+void Setting::setMusicType(MusicType musicType) {
+    m_musicType = musicType;
+}

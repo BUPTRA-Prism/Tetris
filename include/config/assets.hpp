@@ -22,6 +22,7 @@ inline constexpr std::string_view Folder = "assets/audio";
 
 inline constexpr std::string_view LoadSceneChunk = "load_scene.ogg";
 inline constexpr std::string_view OptionChunk = "option.ogg";
+
 inline constexpr std::string_view BGM1 = "bgm_1.ogg";
 inline constexpr std::string_view BGM2 = "bgm_2.ogg";
 inline constexpr std::string_view BGM3 = "bgm_3.ogg";

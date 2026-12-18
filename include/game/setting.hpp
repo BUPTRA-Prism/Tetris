@@ -30,4 +30,6 @@ public:
 
     [[nodiscard]] GameType getGameType() const;
     [[nodiscard]] MusicType getMusicType() const;
+    void setGameType(GameType gameType);
+    void setMusicType(MusicType musicType);
 };

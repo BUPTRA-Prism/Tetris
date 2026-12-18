@@ -4,6 +4,7 @@
 #include "game/setting.hpp"
 #include "scene/scene.hpp"
 
+#include <SFML/Audio/Music.hpp>
 #include <SFML/Audio/Sound.hpp>
 #include <SFML/Graphics/Sprite.hpp>
 #include <SFML/Graphics/Text.hpp>
@@ -22,12 +23,12 @@ private:
     std::pair<OptionIcon, OptionIcon> m_gameTypeOptionIcon;
     int m_gameTypeOptionIdx;
 
-    struct MusicTypeContent {
+    struct MusicTypeOptionContent {
         sf::Text text;
-        std::optional<sf::Sound> bgm;
+        std::optional<sf::Music> bgm;
     };
     sf::Text m_musicTypeTitleText;
-    std::vector<std::pair<Setting::MusicType, MusicTypeContent>> m_musicTypeOption;
+    std::vector<std::pair<Setting::MusicType, MusicTypeOptionContent>> m_musicTypeOption;
     std::pair<OptionIcon, OptionIcon> m_musicTypeOptionIcon;
     int m_musicTypeOptionIdx;
 

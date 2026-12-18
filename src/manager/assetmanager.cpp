@@ -14,10 +14,7 @@ AssetManager::AssetManager() {
                                                  Assets::Image::MenuOptionIconImg};
     std::vector<std::string_view> fontPath = {Assets::Font::DefaultFont};
     std::vector<std::string_view> soundBufferPath = {Assets::Audio::LoadSceneChunk,
-                                                     Assets::Audio::OptionChunk,
-                                                     Assets::Audio::BGM1,
-                                                     Assets::Audio::BGM2,
-                                                     Assets::Audio::BGM3};
+                                                     Assets::Audio::OptionChunk};
 
     for (auto path : texturePath) {
         loadTexture(path);
