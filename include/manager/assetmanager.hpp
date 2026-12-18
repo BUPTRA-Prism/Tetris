@@ -22,9 +22,9 @@ public:
     AssetManager(AssetManager&& mgr) = delete;
     AssetManager& operator=(AssetManager&& mgr) = delete;
 
-    const sf::Texture& getTexture(std::string_view path) const;
-    const sf::Font& getFont(std::string_view path) const;
-    const sf::SoundBuffer& getSoundBuffer(std::string_view path) const;
+    [[nodiscard]] const sf::Texture& getTexture(std::string_view path) const;
+    [[nodiscard]] const sf::Font& getFont(std::string_view path) const;
+    [[nodiscard]] const sf::SoundBuffer& getSoundBuffer(std::string_view path) const;
 
 private:
     void loadTexture(std::string_view path);

@@ -8,6 +8,7 @@
 #include <SFML/Graphics/Sprite.hpp>
 #include <SFML/Graphics/Text.hpp>
 
+#include <optional>
 #include <utility>
 #include <vector>
 
@@ -17,16 +18,21 @@ private:
     sf::Sprite m_optionIconImg;
 
     sf::Text m_gameTypeTitleText;
-    std::vector<std::pair<Setting::GameType, sf::Text>> m_gameTypeOptionText;
+    std::vector<std::pair<Setting::GameType, sf::Text>> m_gameTypeOption;
     std::pair<OptionIcon, OptionIcon> m_gameTypeOptionIcon;
-    unsigned m_gameTypeOptionIdx;
+    int m_gameTypeOptionIdx;
 
+    struct MusicTypeContent {
+        sf::Text text;
+        std::optional<sf::Sound> bgm;
+    };
     sf::Text m_musicTypeTitleText;
-    std::vector<std::pair<Setting::MusicType, sf::Text>> m_musicTypeOptionText;
+    std::vector<std::pair<Setting::MusicType, MusicTypeContent>> m_musicTypeOption;
     std::pair<OptionIcon, OptionIcon> m_musicTypeOptionIcon;
-    unsigned m_musicTypeOptionIdx;
+    int m_musicTypeOptionIdx;
 
     sf::Sound m_loadSceneChunk;
+    sf::Sound m_optionChunk;
 
 public:
     MenuScene(Context& ctx, std::function<void(std::string_view)> loadSceneCallback);

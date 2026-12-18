@@ -11,7 +11,7 @@
 
 #include <SFML/Graphics/RenderWindow.hpp>
 
-#include <stdexcept>
+#include <cassert>
 
 SceneManager::SceneManager(Context& ctx)
     : m_ctx(ctx)
@@ -47,9 +47,9 @@ void SceneManager::draw() {
 }
 
 void SceneManager::registerScene(std::string_view sceneName, std::unique_ptr<Scene> scene) {
-    if (!m_scenes.try_emplace(sceneName, std::move(scene)).second) {
-        throw std::logic_error("Scene already exists: " + std::string(sceneName));
-    }
+    assert(scene != nullptr && "Cannot register null scene");
+    [[maybe_unused]] const bool inserted = m_scenes.try_emplace(sceneName, std::move(scene)).second;
+    assert(inserted && "Scene already exists");
 }
 
 void SceneManager::loadScene(std::string_view sceneName) {

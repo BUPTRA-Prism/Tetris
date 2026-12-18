@@ -2,6 +2,7 @@
 
 #include "config/assets.hpp"
 
+#include <cassert>
 #include <filesystem>
 #include <stdexcept>
 #include <vector>
@@ -12,7 +13,11 @@ AssetManager::AssetManager() {
                                                  Assets::Image::MenuImg,
                                                  Assets::Image::MenuOptionIconImg};
     std::vector<std::string_view> fontPath = {Assets::Font::DefaultFont};
-    std::vector<std::string_view> soundBufferPath = {Assets::Audio::LoadSceneChunk};
+    std::vector<std::string_view> soundBufferPath = {Assets::Audio::LoadSceneChunk,
+                                                     Assets::Audio::OptionChunk,
+                                                     Assets::Audio::BGM1,
+                                                     Assets::Audio::BGM2,
+                                                     Assets::Audio::BGM3};
 
     for (auto path : texturePath) {
         loadTexture(path);
@@ -50,20 +55,19 @@ const sf::SoundBuffer& AssetManager::getSoundBuffer(std::string_view path) const
 }
 
 void AssetManager::loadTexture(std::string_view path) {
-    if (!m_texture.try_emplace(path, std::filesystem::path(Assets::Image::Folder) / path).second) {
-        throw std::runtime_error("Texture already exists: " + std::string(path));
-    }
+    [[maybe_unused]] const bool inserted =
+        m_texture.try_emplace(path, std::filesystem::path(Assets::Image::Folder) / path).second;
+    assert(inserted && "Texture already exists");
 }
 
 void AssetManager::loadFont(std::string_view path) {
-    if (!m_font.try_emplace(path, std::filesystem::path(Assets::Font::Folder) / path).second) {
-        throw std::runtime_error("Font already exists: " + std::string(path));
-    }
+    [[maybe_unused]] const bool inserted =
+        m_font.try_emplace(path, std::filesystem::path(Assets::Font::Folder) / path).second;
+    assert(inserted && "Font already exists");
 }
 
 void AssetManager::loadSoundBuffer(std::string_view path) {
-    if (!m_soundBuffer.try_emplace(path, std::filesystem::path(Assets::Audio::Folder) / path)
-             .second) {
-        throw std::runtime_error("SoundBuffer already exists: " + std::string(path));
-    }
+    [[maybe_unused]] const bool inserted =
+        m_soundBuffer.try_emplace(path, std::filesystem::path(Assets::Audio::Folder) / path).second;
+    assert(inserted && "SoundBuffer already exists");
 }

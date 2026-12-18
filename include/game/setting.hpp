@@ -28,6 +28,6 @@ public:
     Setting(Setting&& setting) = delete;
     Setting& operator=(Setting&& setting) = delete;
 
-    GameType getGameType() const;
-    MusicType getMusicType() const;
+    [[nodiscard]] GameType getGameType() const;
+    [[nodiscard]] MusicType getMusicType() const;
 };

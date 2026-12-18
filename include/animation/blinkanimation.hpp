@@ -19,7 +19,7 @@ private:
 public:
     BlinkAnimation(BlinkPeriod period, bool initVisible = true, unsigned totalLoop = 0);
 
-    bool isVisible() const;
+    [[nodiscard]] bool isVisible() const;
 
 private:
     void onUpdate() override;

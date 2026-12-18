@@ -22,7 +22,7 @@ public:
     void pressKey(sf::Keyboard::Key key);
     void releaseKey(sf::Keyboard::Key key);
 
-    bool isKeyPressed(sf::Keyboard::Key key) const;
-    bool isKeyJustPressed(sf::Keyboard::Key key) const;
-    bool isKeyReleased(sf::Keyboard::Key key) const;
+    [[nodiscard]] bool isKeyPressed(sf::Keyboard::Key key) const;
+    [[nodiscard]] bool isKeyJustPressed(sf::Keyboard::Key key) const;
+    [[nodiscard]] bool isKeyReleased(sf::Keyboard::Key key) const;
 };
