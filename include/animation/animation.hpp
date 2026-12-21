@@ -20,9 +20,6 @@ public:
     explicit Animation(unsigned totalLoop = 0);
     virtual ~Animation() = default;
 
-    Animation(const Animation& anim) = delete;
-    Animation& operator=(const Animation& anim) = delete;
-
     void update();
 
     void play();
@@ -30,6 +27,8 @@ public:
     void pause();
 
 protected:
+    Animation(const Animation& anim) = default;
+    Animation& operator=(const Animation& anim) = default;
     Animation(Animation&& anim) noexcept = default;
     Animation& operator=(Animation&& anim) noexcept = default;
 

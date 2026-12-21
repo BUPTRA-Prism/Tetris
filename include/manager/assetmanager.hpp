@@ -9,9 +9,9 @@
 
 class AssetManager {
 private:
-    std::unordered_map<std::string_view, sf::Texture> m_texture;
-    std::unordered_map<std::string_view, sf::Font> m_font;
-    std::unordered_map<std::string_view, sf::SoundBuffer> m_soundBuffer;
+    std::unordered_map<std::string_view, sf::Texture> m_textures;
+    std::unordered_map<std::string_view, sf::Font> m_fonts;
+    std::unordered_map<std::string_view, sf::SoundBuffer> m_soundBuffers;
 
 public:
     AssetManager();

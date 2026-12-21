@@ -1,13 +1,12 @@
 #pragma once
 
-#include "entity/optionicon.hpp"
 #include "game/setting.hpp"
 #include "scene/scene.hpp"
+#include "ui/optiongroup.hpp"
 
 #include <SFML/Audio/Music.hpp>
 #include <SFML/Audio/Sound.hpp>
 #include <SFML/Graphics/Sprite.hpp>
-#include <SFML/Graphics/Text.hpp>
 
 #include <optional>
 #include <utility>
@@ -16,20 +15,13 @@
 class MenuScene : public Scene {
 private:
     sf::Sprite m_menuImg;
-    sf::Sprite m_optionIconImg;
 
-    sf::Text m_gameTypeTitleText;
-    std::vector<std::pair<Setting::GameType, sf::Text>> m_gameTypeOption;
-    std::pair<OptionIcon, OptionIcon> m_gameTypeOptionIcon;
+    OptionGroup m_gameTypeOptionGroup;
+    std::vector<Setting::GameType> m_gameTypeOption;
     int m_gameTypeOptionIdx;
 
-    struct MusicTypeOptionContent {
-        sf::Text text;
-        std::optional<sf::Music> bgm;
-    };
-    sf::Text m_musicTypeTitleText;
-    std::vector<std::pair<Setting::MusicType, MusicTypeOptionContent>> m_musicTypeOption;
-    std::pair<OptionIcon, OptionIcon> m_musicTypeOptionIcon;
+    OptionGroup m_musicTypeOptionGroup;
+    std::vector<std::pair<Setting::MusicType, std::optional<sf::Music>>> m_musicTypeOption;
     int m_musicTypeOptionIdx;
 
     sf::Sound m_loadSceneChunk;

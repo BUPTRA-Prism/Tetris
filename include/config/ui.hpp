@@ -14,6 +14,9 @@ inline constexpr std::string_view GameTypeBTextStr = "B-TYPE";
 
 inline constexpr unsigned OptionIconVisibleTotalFrame = 3;
 inline constexpr unsigned OptionIconHiddenTotalFrame = 1;
+
+inline constexpr sf::Color GameTypeAFrameColor(181, 49, 32, 255);
+inline constexpr sf::Color GameTypeBFrameColor(100, 176, 255, 255);
 } // namespace Common
 
 namespace TitleScene {
@@ -32,17 +35,21 @@ inline constexpr sf::Vector2f YearTextPos(352, 768);
 namespace MenuScene {
 inline constexpr std::string_view Name = "menu";
 
-inline constexpr std::string_view GameTypeTitleStr = "GAME  TYPE";
-inline constexpr sf::Vector2f GameTypeTitlePos(160, 96);
+inline constexpr sf::Vector2f TitleLabelTextPos(64, 32);
 
-inline constexpr sf::Vector2f GameTypeOptionAnchorPos(288, 224);
+inline constexpr std::string_view GameTypeTitleStr = "GAME  TYPE";
+inline constexpr sf::Vector2f GameTypeTitleLabelPos(96, 64);
+
+inline constexpr sf::Vector2f GameTypeOptionAnchorPos(228, 196);
+inline constexpr sf::Vector2f GameTypeOptionLabelFrameHighlightPos(4, 4);
+inline constexpr sf::Vector2f GameTypeOptionLabelTextPos(60, 28);
 inline constexpr float GameTypeOptionOffsetX = 384;
 
-inline constexpr float GameTypeOptionIconOffsetX = -36;
-inline constexpr float GameTypeOptionIconFlipOffsetX = 228;
+inline constexpr sf::Vector2f GameTypeOptionIconOffset(24, 28);
+inline constexpr sf::Vector2f GameTypeOptionIconFlipOffset(288, 28);
 
 inline constexpr std::string_view MusicTypeTitleStr = "MUSIC TYPE";
-inline constexpr sf::Vector2f MusicTypeTitlePos(160, 384);
+inline constexpr sf::Vector2f MusicTypeTitleLabelPos(96, 352);
 
 inline constexpr std::string_view Music1TextStr = "MUSIC  1";
 inline constexpr std::string_view Music2TextStr = "MUSIC  2";
@@ -53,6 +60,8 @@ inline constexpr float MusicTypeOptionOffsetY = 64;
 
 inline constexpr float MusicTypeOptionIconOffsetX = -36;
 inline constexpr float MusicTypeOptionIconFlipOffsetX = 292;
+
+inline constexpr sf::Vector2f MusicTypeOptionFramePos(396, 488);
 } // namespace MenuScene
 
 namespace SettingScene {
