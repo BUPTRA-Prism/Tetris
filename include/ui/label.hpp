@@ -14,13 +14,13 @@ class Label : public sf::Drawable, public sf::Transformable {
 public:
     struct TextDesc {
         sf::Text text;
-        sf::Vector2f pos;
+        sf::Vector2f pos = {};
         sf::Color color = sf::Color::White;
     };
 
     struct FrameDesc {
         sf::Sprite frame;
-        sf::Vector2f pos;
+        sf::Vector2f pos = {};
         sf::Color color = sf::Color::White;
     };
 

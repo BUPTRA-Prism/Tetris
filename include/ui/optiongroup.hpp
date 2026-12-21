@@ -17,7 +17,7 @@ class OptionGroup : public sf::Drawable, public sf::Transformable {
 public:
     struct LabelDesc {
         Label label;
-        sf::Vector2f pos;
+        sf::Vector2f pos = {};
     };
 
     struct OptionIconDesc {
@@ -41,6 +41,8 @@ public:
                 std::vector<OptionIconDesc> optionIconDesc,
                 std::optional<LabelDesc> titleDesc = std::nullopt,
                 std::optional<OptionFrameDesc> optionFrameDesc = std::nullopt);
+
+    std::size_t getOptionCnt() const;
 
     void updateIcon();
     void playIconAnim();

@@ -35,12 +35,14 @@ inline constexpr sf::Vector2f YearTextPos(352, 768);
 namespace MenuScene {
 inline constexpr std::string_view Name = "menu";
 
-inline constexpr sf::Vector2f TitleLabelTextPos(64, 32);
+inline constexpr sf::Vector2f TitleTextPos(64, 32);
+
+inline constexpr sf::Vector2f GameTypeOptionGroupPos(96, 64);
+inline constexpr sf::Vector2f MusicTypeOptionGroupPos(96, 352);
 
 inline constexpr std::string_view GameTypeTitleStr = "GAME  TYPE";
-inline constexpr sf::Vector2f GameTypeTitleLabelPos(96, 64);
 
-inline constexpr sf::Vector2f GameTypeOptionAnchorPos(228, 196);
+inline constexpr sf::Vector2f GameTypeOptionAnchorPos(132, 132);
 inline constexpr sf::Vector2f GameTypeOptionLabelFrameHighlightPos(4, 4);
 inline constexpr sf::Vector2f GameTypeOptionLabelTextPos(60, 28);
 inline constexpr float GameTypeOptionOffsetX = 384;
@@ -49,19 +51,18 @@ inline constexpr sf::Vector2f GameTypeOptionIconOffset(24, 28);
 inline constexpr sf::Vector2f GameTypeOptionIconFlipOffset(288, 28);
 
 inline constexpr std::string_view MusicTypeTitleStr = "MUSIC TYPE";
-inline constexpr sf::Vector2f MusicTypeTitleLabelPos(96, 352);
 
 inline constexpr std::string_view Music1TextStr = "MUSIC  1";
 inline constexpr std::string_view Music2TextStr = "MUSIC  2";
 inline constexpr std::string_view Music3TextStr = "MUSIC  3";
 inline constexpr std::string_view MusicOffTextStr = "  OFF";
-inline constexpr sf::Vector2f MusicTypeOptionAnchorPos(448, 544);
+inline constexpr sf::Vector2f MusicTypeOptionAnchorPos(352, 192);
 inline constexpr float MusicTypeOptionOffsetY = 64;
 
 inline constexpr float MusicTypeOptionIconOffsetX = -36;
 inline constexpr float MusicTypeOptionIconFlipOffsetX = 292;
 
-inline constexpr sf::Vector2f MusicTypeOptionFramePos(396, 488);
+inline constexpr sf::Vector2f MusicTypeOptionFramePos(300, 136);
 } // namespace MenuScene
 
 namespace SettingScene {

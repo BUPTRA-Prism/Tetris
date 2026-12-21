@@ -8,18 +8,16 @@
 #include <vector>
 
 AssetManager::AssetManager() {
-    std::vector<std::string_view> texturePath = {
-        Assets::Image::TitleImg,
-        Assets::Image::CopyrightImg,
-        Assets::Image::MenuImg,
-        Assets::Image::MenuTitleFrameImg,
-        Assets::Image::GameTypeOptionLabelFrameImg,
-        Assets::Image::GameTypeOptionLabelFrameHighlightImg,
-        Assets::Image::MusicTypeOptionFrameImg,
-        Assets::Image::MenuOptionIconImg};
-    std::vector<std::string_view> fontPath = {Assets::Font::DefaultFont};
-    std::vector<std::string_view> soundBufferPath = {Assets::Audio::LoadSceneChunk,
-                                                     Assets::Audio::OptionChunk};
+    std::vector texturePath = {Assets::Image::TitleImg,
+                               Assets::Image::CopyrightImg,
+                               Assets::Image::MenuImg,
+                               Assets::Image::MenuTitleFrameImg,
+                               Assets::Image::GameTypeOptionLabelFrameImg,
+                               Assets::Image::GameTypeOptionLabelFrameHighlightImg,
+                               Assets::Image::MusicTypeOptionFrameImg,
+                               Assets::Image::MenuOptionIconImg};
+    std::vector fontPath = {Assets::Font::DefaultFont};
+    std::vector soundBufferPath = {Assets::Audio::LoadSceneChunk, Assets::Audio::OptionChunk};
 
     for (auto path : texturePath) {
         loadTexture(path);

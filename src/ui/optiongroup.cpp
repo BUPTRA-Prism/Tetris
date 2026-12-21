@@ -28,6 +28,10 @@ OptionGroup::OptionGroup(std::vector<LabelDesc> optionDesc,
     }
 }
 
+std::size_t OptionGroup::getOptionCnt() const {
+    return m_options.size();
+}
+
 void OptionGroup::updateIcon() {
     for (auto& desc : m_optionIconDesc) {
         desc.icon.update();
@@ -55,7 +59,7 @@ void OptionGroup::setIconPos(std::size_t idx) {
 void OptionGroup::draw(sf::RenderTarget& target, sf::RenderStates states) const {
     states.transform *= getTransform();
     if (m_title) {
-        target.draw(m_title.value(), states);
+        target.draw(*m_title, states);
     }
     for (const auto& desc : m_optionIconDesc) {
         target.draw(desc.icon, states);
@@ -64,6 +68,6 @@ void OptionGroup::draw(sf::RenderTarget& target, sf::RenderStates states) const 
         target.draw(option, states);
     }
     if (m_optionFrame) {
-        target.draw(m_optionFrame.value(), states);
+        target.draw(*m_optionFrame, states);
     }
 }
